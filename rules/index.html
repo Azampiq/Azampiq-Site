@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Правила RiotMine</title>
+<script>
+(function(){
+  const key='riotmine.theme';
+  let saved=null;
+  try{saved=localStorage.getItem(key)}catch(e){}
+  const media=window.matchMedia('(prefers-color-scheme: light)');
+  document.documentElement.dataset.theme=(saved==='light'||saved==='dark')?saved:(media.matches?'light':'dark');
+  media.addEventListener('change',function(event){
+    let choice=null;try{choice=localStorage.getItem(key)}catch(e){}
+    if(choice!=='light'&&choice!=='dark')document.documentElement.dataset.theme=event.matches?'light':'dark';
+  });
+})();
+</script>
+<style>@font-face{font-family:MineUI;src:url('/assets/rubik-lat.woff2');font-weight:300 900;font-display:swap}
+@font-face{font-family:MineUI;src:url('/assets/rubik-cyr.woff2');font-weight:300 900;font-display:swap;unicode-range:U+0400-052F,U+2116}
+
+
+
+
+@font-face{font-family:Pixel;src:url('../pixelify-sans-bold.woff2');font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+html{color-scheme:dark;--bg:#100f1e;--card:#1c1b31;--ink:#f6f4ff;--soft:#c1bdd8;--line:#393651;--accent:#bcacff;--tint:#332a58;--green:#73e8b3;--red:#ff939e;--art:url('../theme/rules-dark.webp');scroll-padding-top:88px}
+html[data-theme=light]{color-scheme:light;--bg:#f1f1fb;--card:#fff;--ink:#211d3c;--soft:#544f6e;--line:#dfdfee;--accent:#6140bc;--tint:#eee9ff;--green:#09744d;--red:#b32545;--art:url('../theme/rules-light.webp')}
+body{margin:0;color:var(--ink);background:var(--bg);font:400 16px/1.65 MineUI,Arial,sans-serif}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+.bar,main{width:min(1180px,94%);margin:auto}
+.bar,.brand,.back,button,.toc a,h2,h3,.links,.links a{display:flex;align-items:center;gap:10px}
+.bar{height:68px}
+a{color:var(--accent);text-underline-offset:3px}
+.brand,.back,.toc a,.links a{text-decoration:none}
+.brand{font:700 25px Pixel,monospace;color:var(--ink);margin-right:auto;gap:0}
+.brand span{color:var(--accent)}
+.brand img{border-radius:8px;width:32px;margin-right:10px}
+button,.back,.links a{font:inherit;font-weight:750;font-size:14px;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:8px 14px;color:var(--ink)}
+button:hover,.back:hover,.links a:hover{border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.progress{position:fixed;top:0;left:0;height:3px;z-index:7;background:linear-gradient(90deg,#9b72ff,#59e5f7)}
+.hero{margin:26px 0;isolation:isolate;position:relative;overflow:hidden;padding:38px 4%;border-radius:24px;color:white;background:#211644}
+.hero:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#201442 1%,#271955ed 33%,#27195500 88%),var(--art) center 52%/cover}
+h1{font:700 clamp(38px,5vw,68px)/1.07 Pixel,MineUI,sans-serif;margin:0;letter-spacing:-.03em}
+.hero p{margin:12px 0 24px;color:#f1eeff}
+.links{flex-wrap:wrap}
+.links a{background:#281e50dd;border-color:#aaa0db;color:white}
+.links a:first-child{background:#e5daff;color:#2c1956}
+.links a:hover{background:white;color:#39216b}
+.pet{image-rendering:pixelated;position:absolute;right:9%;height:68%;top:16%;transform:rotate(8deg);filter:drop-shadow(3px 0 white) drop-shadow(-3px 0 white) drop-shadow(0 3px white) drop-shadow(0 -3px white) drop-shadow(0 9px 0 #25144e66)}
+.layout{display:grid;grid-template-columns:265px minmax(0,1fr);gap:24px;align-items:start}
+.toc,.section{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 6px 20px #15102a08}
+.toc{padding:14px;position:sticky;top:88px;max-height:calc(100dvh - 106px);overflow:auto}
+.toc strong{display:block;color:var(--soft);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:8px 12px 14px}
+.toc a{padding:9px 10px;color:var(--soft);font-size:14px;font-weight:750;border-radius:11px}
+.toc a:hover,.toc a[aria-current]{background:var(--tint);color:var(--accent)}
+.sticker{flex:none;display:inline-grid;place-items:center;width:1.75em;height:1.75em;border-radius:30%;font:normal 16px/1 "Segoe UI Emoji",sans-serif;background:var(--tile,#dcd4ff);box-shadow:inset 0 -3px #24163b20,inset 0 0 0 1px #ffffff60}
+.s0{--tile:#bce6ff}.s1,.s8{--tile:#d8c6ff}.s2,.s3{--tile:#ffc8cb}.s4{--tile:#baf3ce}.s6,.s7{--tile:#ffe4ad}
+.section{padding:28px 32px;margin-bottom:20px;overflow-wrap:anywhere;min-width:0}
+h2{font-size:clamp(22px,2.4vw,30px);line-height:1.2;letter-spacing:-.04em;margin:0 0 18px;gap:14px}
+h2 .sticker{font-size:24px;transform:rotate(-6deg)}
+p{margin:10px 0}
+.detail,.notice,.mod-policy>p{color:var(--soft)}
+.rule{border-top:1px solid var(--line);padding:19px 0 9px;display:grid;grid-template-columns:48px 1fr;gap:16px;margin:12px 0 0}
+.num{background:var(--tint);color:var(--accent);border-radius:9px;padding:4px;text-align:center;align-self:start;font-size:14px}
+.rule~.detail{margin:4px 0 8px 64px;font-size:15px}
+.important,.mod-note{background:var(--tint);padding:15px;border-radius:12px;margin:18px 0 0}
+#minigames p{display:none}
+#legal p{padding:12px 0;border-top:1px solid var(--line)}
+code{color:var(--accent);white-space:normal}
+.mod-scroll{overflow:auto;scrollbar-color:var(--accent) var(--card)}
+.mod-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-width:550px;gap:14px;align-items:start}
+.mod-column{padding:18px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(color-mix(in srgb,var(--tone) 12%,transparent),transparent 180px);border-top:3px solid var(--tone)}
+.mod-allowed{--tone:var(--green)}.mod-denied{--tone:var(--red)}
+h3{margin:0;color:var(--tone);font-weight:800}
+.mod-item{padding:12px 0;border-top:1px solid var(--line)}
+.mod-item span,.mod-column p{display:block;color:var(--soft);font-size:14px;margin-top:6px}
+.mod-item b{color:var(--ink)}.mod-subhead{margin:18px 0 12px;color:var(--tone)}
+.mod-swipe{display:none}
+footer{text-align:center;padding:15px 0 40px}
+@media(max-width:980px){
+.layout{display:block}.toc{position:static;display:flex;margin-bottom:16px;flex-wrap:wrap;padding:8px}.toc strong{display:none}
+.toc a{padding:7px 10px}.hero p{max-width:60%}.pet{right:5%;height:auto;width:20%}}
+@media(max-width:660px){
+.bar{height:60px;gap:6px}.brand{font-size:19px}.brand img{display:none}
+button,.back,.links a{font-size:12px;padding:8px}
+.hero{padding:22px 15px;margin:14px 0;border-radius:16px}
+h1{max-width:65%;font-size:clamp(28px,8vw,40px)}
+.hero p{font-size:13px;max-width:68%;margin:10px 0 16px}
+.pet{width:24%;top:15%}
+.links{gap:7px}.section{padding:18px 14px;border-radius:16px}
+.toc{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:2px}.toc a{font-size:12px;padding:6px;gap:6px;line-height:1.35}.sticker{font-size:13px}
+body{font-size:15px}.rule{grid-template-columns:36px 1fr;gap:10px;padding-top:14px}.rule~.detail{margin-left:46px;font-size:14px}
+.num{font-size:12px}h2 .sticker{font-size:19px}
+.mod-swipe{display:block;font-size:13px}.mod-column{padding:12px}.mod-grid{gap:8px;min-width:510px}
+.mod-scroll{scroll-snap-type:x proximity}.mod-column{scroll-snap-align:start}
+}
+@media(max-width:370px){.brand{font-size:16px}.bar button,.back{padding:7px 5px}}
+ .book-nav{display:flex;gap:4px}.book-nav a{color:var(--soft);font-size:14px;font-weight:750;text-decoration:none;padding:8px 12px;border-radius:10px}.book-nav a:is(:hover,[aria-current]){background:var(--tint);color:var(--accent)}
+@media(max-width:760px){.bar{height:auto;flex-wrap:wrap;padding:6px 0}.book-nav{order:3;width:100%;justify-content:space-between}.book-nav a{padding:6px 4px;font-size:clamp(11px,3.2vw,14px)}html{scroll-padding-top:104px}}
+#find-rule{font:inherit;width:100%;padding:13px 16px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px}
+.searchbox{margin-bottom:20px}#matches{margin:6px 0;color:var(--soft);display:block}
+#rules [hidden]{display:none!important}
+.toc[hidden]{display:none}.mod-grid:has(.mod-column[hidden]){grid-template-columns:1fr;min-width:0}</style><link rel="stylesheet" href="/assets/cozy.css?v=20261215-1"></head><body id="top">
+<header><div class="bar"><a class="brand" href="../"><img src="../riotmine-icon.png" alt="">RIOT<span>MINE</span></a><nav class="book-nav" aria-label="Основная навигация"><a href="/" >О сервере</a><a href="/shop">Магазин</a><a href="/news">Новости</a><a href="/rules/" aria-current="page">Правила</a></nav><button type="button" id="theme-toggle"></button></div></header>
+<div id="progress" class="progress"></div>
+<main><section class="hero"><h1>Правила RiotMine</h1>
+<p>Правила общения, игры на режимах и использования модов.</p>
+<div class="links"><a href="#mods">Список модов</a><a href="https://t.me/RiotMine_Help">Поддержка ↗</a></div>
+<img class="pet" src="../assets/obsik-still.png" alt="Обсик"></section>
+<div class="searchbox"><input type="search" id="find-rule" placeholder="Поиск по правилам и модам" aria-label="Поиск по правилам и модам"><output id="matches" aria-live="polite"></output></div><div class="layout"><nav class="toc" aria-label="Разделы правил"><strong>Разделы</strong><a href="#chat"><span class="sticker s0" aria-hidden="true">💬</span>Общение</a>
+<a href="#general"><span class="sticker s1" aria-hidden="true">🛡️</span>Общие правила</a>
+<a href="#anarchy"><span class="sticker s2" aria-hidden="true">⚔️</span>Анархия</a>
+<a href="#grief"><span class="sticker s3" aria-hidden="true">🧨</span>Гриф</a>
+<a href="#survival"><span class="sticker s4" aria-hidden="true">🌲</span>Выживание</a>
+<a href="#minigames"><span class="sticker s5" aria-hidden="true">🎮</span>Мини-игры</a>
+<a href="#commands"><span class="sticker s6" aria-hidden="true">⚡</span>Команды</a>
+<a href="#legal"><span class="sticker s7" aria-hidden="true">📜</span>Правовые нормы</a>
+<a href="#mods"><span class="sticker s8" aria-hidden="true">🧩</span>Моды и программы</a>
+</nav><article id="rules" class="content"><section class="section" id="chat"><h2><span class="sticker s0" aria-hidden="true">💬</span>Правила общения</h2><p class="detail">Уважение и порядок в эфире. Мы за здоровое общение. Соблюдайте этикет, не мешайте другим игрокам и следите за тем, что пишете.</p>
+<p class="rule"><b class="num">1.1</b><span>Запрещены унижения, оскорбления игроков, завуалированные оскорбления — Мут на 3 часа.</span></p>
+<p class="detail">▸ Запрещено упоминать/оскорблять родных и близких игроков — Мут на 1 день.</p>
+<p class="detail">▸ Запрещен Капс/Спам/Флуд в любом из чатов — Мут на 30 минут.</p>
+<p class="detail">▸ Правила общения действуют и в голосовом чате /voice.</p>
+<p class="rule"><b class="num">1.1.1</b><span>Угрозы расправой или раскрытием личных данных — мут на 12 часов.</span></p>
+<p class="rule"><b class="num">1.2</b><span>Запрещено рекламировать/упоминать посторонние ресурсы, которые не связаны с проектом или его ресурсами, а также передача аккаунта — Бан навсегда по IP. При повторе снятие Доната и Бан по IP.</span></p>
+<p class="rule"><b class="num">1.3</b><span>Чат для рекламы/покупки/продажи разрешено использовать только в их тематических целях — При нарушении Бан по пункту 1.2.</span></p>
+<p class="rule"><b class="num">1.4</b><span>Запрещается розжиг межнациональной розни, подстрекательство на конфликт этой темы, расизм — Мут на 6 часов.</span></p>
+<p class="rule"><b class="num">1.5</b><span>Запрещено использование никнеймов, содержащих: нецензурную лексику (включая скрытый мат), оскорбления, нацистскую/экстремистскую символику, рекламу сторонних ресурсов — Бан навсегда.</span></p>
+<p class="rule"><b class="num">1.6</b><span>Запрещены любые оскорбления, унижения и провокации в адрес администрации проекта, а также публичное очернение сервера — Бан по IP навсегда.</span></p></section>
+<section class="section" id="general"><h2><span class="sticker s1" aria-hidden="true">🛡️</span>Общие правила</h2><p class="detail">Фундамент нашего проекта. Заходя на сервер, вы автоматически соглашаетесь с правилами. Здесь нет места токсичности, а незнание правил не освобождает от ответственности. Администрация следит за порядком — уважайте её решения.</p>
+<p class="rule"><b class="num">2.1</b><span>Некорректные наказания.</span></p>
+<p class="detail">Выдача некорректных наказаний игрокам:</p>
+<p class="detail">▸ Не на тот срок, не тем видом наказания, не на том режиме;</p>
+<p class="detail">▸ С неадекватной причиной - оскорбительной, не несущей смысла, содержащей советы, шутки и т.д.;</p>
+<p class="detail">▸ Без доказательств - скриншотов или видео, фиксирующих нарушение.</p>
+<p class="detail">(!) Доказательства необходимо хранить 14 дней с момента выдачи наказания и предоставлять, если официальная команда проекта потребует того.</p>
+<p class="detail">(!!) Если срок в пункте больше, чем ограничение привилегии игрока — он может выдать наказание на максимальное доступное ему время. Если к Бану по IP нет доступа — вместо него можно выдать Бан.</p>
+<p class="detail">▸ Бан на 1 день.</p>
+<p class="detail">▸ Некорректное наказание самого себя: Бан на 6 часов.</p>
+<p class="detail">▸ Некорректное наказание по неадекватной причине: Бан на 3 дня.</p>
+<p class="detail">▸ Другого игрока без доказательств: Бан на 3 дня оф.командой проекта.</p>
+<p class="rule"><b class="num">2.2</b><span>Некорректные снятия наказаний.</span></p>
+<p class="detail">Снятие корректного наказания с нарушителя, либо указание неподходящей причины снятия наказания (не относящейся к 2.1).</p>
+<p class="detail">▸ Бан на 1 день.</p>
+<p class="detail">(i) Лучше убедитесь в некорректности наказания, прежде чем снимать его с игрока. Не ведитесь на подозрительные просьбы кого-то разбанить.</p>
+<p class="rule"><b class="num">2.3</b><span>Запрещено как-либо обходить блокировку — Бан по IP на 3 дня. При повторе Бан навсегда по IP.</span></p>
+<p class="rule"><b class="num">2.4</b><span>Запрещено притворяться Администрацией или командой проекта. Запрещено устанавливать ники, похожие на Администрацию, или использовать их префиксы — Бан по IP на 3 дня.</span></p>
+<p class="rule"><b class="num">2.5</b><span>Запрещено вызывание неполадок в работе сервера или попытки обрушить сервер путем специально вызванных лагов или подобного — Бан навсегда по IP со снятием доната.</span></p>
+<p class="rule"><b class="num">2.6</b><span>Самопризнание в нарушении правил проекта является поводом для выдачи бана по тем пунктам, которые нарушил игрок.</span></p>
+<p class="rule"><b class="num">2.7</b><span>Запрещено пользоваться всем, что упрощает процесс игры, а именно:</span></p>
+<p class="detail">▸ 2.7.1 | Сторонними программами, читами, кликерами, автоматизациями — Бан по IP навсегда.</p>
+<p class="detail">▸ 2.7.2 | Запрещёнными модами и программами из <a href="#mods">списка ниже</a>.</p>
+<p class="detail">▸ 2.7.3 | Разрешённые моды можно использовать только без запрещённых функций. <a href="#mods">Сверь список и оговорки</a>.</p>
+<p class="rule"><b class="num">2.8</b><span>Запрещен фарм статистики (искусственное завышение показателей, договорные убийства, использование твинков для накрутки) — Обнуление статистики, Бан на 7 дней.</span></p>
+<p class="rule"><b class="num">2.9</b><span>Запрещён намеренный таргетинг официальных медийных лиц проекта. Умышленная помеха съемки игрового контента/слив игровых никнеймов — Бан на 1 день.</span></p>
+<p class="rule"><b class="num">2.10</b><span>Злоупотребление правами для порчи карты, создания лагов и вреда чужим регионам запрещено. Спорные случаи рассматривает команда проекта.</span></p></section>
+
+<section class="section" id="anarchy"><h2><span class="sticker s2" aria-hidden="true">⚔️</span>Анархия</h2><p class="detail">Мир без правил и пощады. Здесь каждый сам за себя. Строй, разрушай, объединяйся или предавай. Только ты решаешь, как выжить в этом хаосе, и за твоей спиной всегда могут оказаться враги.</p>
+<p class="rule"><b class="num">3.1</b><span>Запрещено мошенничество, обман администрации — Бан 24 часа.</span></p>
+<p class="rule"><b class="num">3.2</b><span>Запрещено продавать/покупать у игроков игровые ценности за реальную валюту — Бан на 3 дня по IP с удалением игрового процесса.</span></p>
+<p class="rule"><b class="num">3.3</b><span>Запрещено играть на проекте, если ваши аккаунты были неоднократно блокированы по пункту 2.3 — Бан навсегда по IP.</span></p>
+<p class="rule"><b class="num">3.4</b><span>Запрещена постройка и запуск механизмов, приводящих к одновременной активации большого количества поршней. Для ферм на поршнях рекомендуется использовать наблюдатели, которые активируют малое количество поршней — Бан на 3 дня.</span></p>
+<p class="rule"><b class="num">3.5</b><span>Запрещено использование/скрытие багов/недоработок сервера — Бан навсегда по IP.</span></p>
+<p class="rule"><b class="num">3.6</b><span>Запрещено строительство недопустимых построек, нацистской символики, лавакастов — Бан на 6 часов.</span></p>
+<p class="important">⚠️ Важно: Все пункты Общих правил и Правил общения действуют на Анархии без исключений.</p></section>
+<section class="section" id="grief"><h2><span class="sticker s3" aria-hidden="true">🧨</span>Гриф</h2><p class="detail">Гриф есть — рейда нет. Уничтожай постройки, но оставь чужое имущество в покое. Кража ресурсов из сундуков и присвоение чужого лута строго запрещены.</p>
+<p class="rule"><b class="num">4.1</b><span>Запрещается строить постройки в виде нецензурных надписей, имеющие форму чего-либо непристойного, неприличных картинок, фашистских и нацистских символик и т.д. — Бан на 6 часов. Лавакасты по пункту 3.6.</span></p>
+<p class="important">⚠️ Важно: Все пункты Общих правил и Правил общения действуют на Грифе без исключений.</p></section>
+<section class="section" id="survival"><h2><span class="sticker s4" aria-hidden="true">🌲</span>Выживание</h2><p class="detail">Классический мир для строительства и исследования. Здесь ценятся труд, взаимопомощь и уважение к чужому имуществу. Твоя база — твоя крепость.</p>
+<p class="rule"><b class="num">5.1</b><span>Запрещается строить постройки в виде нецензурных надписей, имеющие форму чего-либо непристойного, неприличных картинок, фашистских и нацистских символик и т.д. — Бан на 6 часов. Лавакасты по пункту 3.6.</span></p>
+<p class="important">⚠️ Важно: Все пункты Общих правил и Правил общения действуют на Выживании без исключений.</p></section>
+<section class="section" id="minigames"><h2><span class="sticker s5" aria-hidden="true">🎮</span>Мини-игры</h2><div class="notice">Правила мини-игр обновляются.</div><p class="detail">Арена для настоящих бойцов. Здесь победа зависит только от твоих навыков, реакции и командной игры. Забудь о читерстве и токсичности — здесь ценится только честная борьба и спортивный азарт.</p>
+<p class="rule"><b class="num">6.1</b><span>Тим - объединение нескольких игроков на SkyWars или команд на BedWars. Ненаказуемы те случаи, когда игроки остались в игре одни, ввиду чего никому не мешают — Бан на 6 часов.</span></p>
+<p class="rule"><b class="num">6.2</b><span>Вред своей команде:</span></p>
+<p class="detail">▸ Помеха своей команде на BedWars</p>
+<p class="detail">▸ АФК более минуты на генераторах</p>
+<p class="detail">▸ Выкидывание ресурсов в бездну</p>
+<p class="detail">▸ Убийство членов своей команды</p>
+<p class="detail">▸ Разрушение защиты своей кровати.</p>
+<p class="detail">— Бан на 6 часов.</p>
+<p class="rule"><b class="num">6.3</b><span>Кемпинг. Попытки растянуть игру без прямой тактической цели:</span></p>
+<p class="detail">▸ Отстроиться высоко в небо, глубоко под острова, на край карты</p>
+<p class="detail">▸ Спрятаться от противника.</p>
+<p class="detail">— Бан на 6 часов.</p>
+<p class="important">⚠️ Важно: Все пункты Общих правил и Правил общения действуют на мини играх без исключений.</p></section>
+<section class="section" id="commands"><h2><span class="sticker s6" aria-hidden="true">⚡</span>Команды наказаний</h2>
+<p class="detail">Варн:       /warn Ник Причина</p>
+<p class="detail">Мут:        /mute Ник Время Причина</p>
+<p class="detail">Бан:        /ban Ник Время Причина</p>
+<p class="detail">Бан по IP:  /ipban Ник Время Причина</p>
+<p class="detail">Разбан:     /unban Ник Причина</p>
+<p class="detail">Формат времени: 1m - 1 минута, 1h - 1 час, 1d - 1 день</p>
+<p class="detail">Примеры выдачи наказаний:</p>
+<p class="detail">Выдаст игроку «Test1» мут на 30 минут с причиной «1.1»</p>
+<p class="detail"><code>/mute Test1 30m 1.1</code></p>
+<p class="detail">Выдаст игроку «Test1» бан на 3 дня с причиной «ломает приват»</p>
+<p class="detail"><code>/ban Test1 3d ломает приват</code></p>
+<p class="detail">Выдаст игроку «Велосипед52» бан по IP навсегда с причиной «1.6 - Оскорбление сервера»</p>
+<p class="detail"><code>/ipban Велосипед52 1.6 - Оскорбление сервера</code></p>
+
+</section>
+<section class="section" id="legal"><h2><span class="sticker s7" aria-hidden="true">📜</span>Правовая информация</h2><p class="detail">Правовые акты проекта являются главенствующими и распространяются на все его составные части.</p>
+<p class="detail">Начав играть на проекте, игрок автоматически соглашается со всеми правилами и правовыми актами. Незнание правил не освобождает от ответственности. Ответственность за аккаунт и все действия с него несет исключительно владелец     аккаунта.</p>
+<p class="detail">Правовые акты и статьи проекта могут изменяться без предварительного оповещения игроков.</p>
+<p class="detail">Жалобы на нарушителей подаются напрямую модераторам проекта.</p>
+<p class="detail">Игрок с привилегией не обязан, но имеет право выдавать глобальное наказание (с модификатором -g в конце) за нарушение 1–2-4-5 разделов правил проекта.</p>
+<p class="detail">На сервере работает система автоматических наказаний, выдающая блокировки от имени «CONSOLE». Выдача наказания этому нику либо снятие с него наказания считаются некорректными. Если вы считаете автонаказание ошибочным, его можно        оспорить у администрации.</p>
+<p class="detail">Команда проекта вправе ужесточить наказание игрока, если он нарушает пункт не в первый раз (рецидив).</p>
+<p class="detail">Не относитесь к нарушению правил как к размену «мне за это выдадут небольшой бан, но зато я сделаю что хочу», ибо впоследствии это сыграет с вами злую шутку.</p>
+<p class="detail">Администрация либо модерация по её распоряжению вправе наказать игрока по причине, не указанной напрямую в правилах (ввиду нештатности ситуации). Например, если есть необходимость в более серьёзном наказании за чрезвычайную грубость      нарушения.</p></section><section class="section mod-policy" id="mods">
+<h2><span class="sticker s8" aria-hidden="true">🧩</span>Моды и программы</h2>
+<p>Правила действуют на всей сети RiotMine. Даже в разрешённых клиентах отключай запрещённые функции.</p>
+<p class="mod-swipe">Листай столбцы по горизонтали →</p>
+<div class="mod-scroll"><div class="mod-grid">
+<article class="mod-column mod-allowed" aria-labelledby="mods-allowed">
+<h3 id="mods-allowed"><span class="mod-icon" aria-hidden="true">✓</span> Разрешённые</h3>
+<div class="mod-item">
+<strong>Sodium <small>· Fabric</small></strong>
+<span><b>Зачем:</b> Оптимизация FPS, уменьшение лагов.</span>
+<span><b>Почему разрешён:</b> Меняет производительность, а не игровую механику.</span>
+<span><b>Важно:</b> Выбирай сборку, совместимую с версией Minecraft, например 1.21.11.</span>
+</div>
+<div class="mod-item">
+<strong>Lithium <small>· Fabric</small></strong>
+<span><b>Зачем:</b> Оптимизация механики и тиков клиента и сервера.</span>
+<span><b>Почему разрешён:</b> Повышает производительность без изменения геймплея.</span>
+<span><b>Важно:</b> Часто устанавливается вместе с Sodium.</span>
+</div>
+<div class="mod-item">
+<strong>Iris Shaders <small>· Fabric</small></strong>
+<span><b>Зачем:</b> Шейдеры: тени, вода и свет.</span>
+<span><b>Почему разрешён:</b> Меняет визуальное оформление, а не механику.</span>
+<span><b>Важно:</b> Шейдеры и настройки, позволяющие видеть скрытое сквозь блоки, запрещены; на отдельных серверах шейдеры могут ограничиваться ради равных условий.</span>
+</div>
+<div class="mod-item">
+<strong>Inventory Profiles Next <small>· Fabric / Forge</small></strong>
+<span><b>Зачем:</b> Сортировка инвентаря и быстрый перенос предметов.</span>
+<span><b>Почему разрешён:</b> Обычная сортировка облегчает управление предметами.</span>
+<span><b>Важно:</b> Автосортировка в реальном времени и автозамена предметов в бою запрещены.</span>
+</div>
+<div class="mod-item">
+<strong>Just Enough Items (JEI) <small>· Fabric / Forge</small></strong>
+<span><b>Зачем:</b> Просмотр рецептов крафта.</span>
+<span><b>Почему разрешён:</b> Показывает информацию, не ускоряя сам крафт.</span>
+<span><b>Важно:</b> Разрешён просмотр рецептов; функции автоматического выполнения действий запрещены.</span>
+</div>
+<div class="mod-item">
+<strong>AppleSkin <small>· Fabric / Forge</small></strong>
+<span><b>Зачем:</b> Показывает насыщение и сколько еды восстанавливает продукт.</span>
+<span><b>Почему разрешён:</b> Отображает игровые сведения, не меняя механику.</span>
+<span><b>Важно:</b> Используй совместимую с клиентом версию.</span>
+</div>
+<div class="mod-item">
+<strong>Emotecraft <small>· Fabric / Forge</small></strong>
+<span><b>Зачем:</b> Эмоции и анимации персонажа.</span>
+<span><b>Почему разрешён:</b> Косметическая функция.</span>
+<span><b>Важно:</b> Непристойные эмоции в публичных зонах запрещены.</span>
+</div>
+<div class="mod-item">
+<strong>Мобильные лаунчеры <small>· Pojav, FCL и аналоги</small></strong>
+<span><b>Зачем:</b> Запускают Minecraft Java Edition на телефоне или планшете.</span>
+<span><b>Почему разрешён:</b> Можно играть с мобильного устройства и настроить сенсорное управление.</span>
+<span><b>Важно:</b> На телефоне действуют те же ограничения на моды и функции, что и на ПК.</span>
+</div>
+<div class="mod-item">
+<strong>Soup Visual (SoupApi) <small>· Только версии 3.0.0 и ниже</small></strong>
+<span><b>Зачем:</b> Настраивает игровой интерфейс и помогает находить друзей в списке игроков.</span>
+<span><b>Почему разрешён:</b> Можно менять оформление и расположение элементов интерфейса.</span>
+<span><b>Важно:</b> Запрещено сочетать HitBox с F3+G или F3+B, если это позволяет видеть игроков сквозь объекты.</span>
+</div>
+<div class="mod-item">
+<strong>HappyVisual <small>· Визуальный мод</small></strong>
+<span><b>Зачем:</b> Позволяет настроить анимации, частицы и панели эффектов и кулдаунов.</span>
+<span><b>Почему разрешён:</b> Можно менять внешний вид игры и расположение подсказок.</span>
+<span><b>Важно:</b> Используй только визуальные функции. Мини-карты и автоматизация действий запрещены.</span>
+</div>
+<h4 class="mod-subhead">Другие разрешённые визуальные клиенты</h4>
+<div class="mod-item"><strong>DarknessVisual</strong></div>
+<div class="mod-item"><strong>Gumballoff visual</strong></div>
+<div class="mod-item"><strong>PrizrakVisuals</strong></div>
+<div class="mod-item"><strong>ShineVisual</strong></div>
+<div class="mod-item"><strong>AstolfoVisual</strong></div>
+<div class="mod-item"><strong>FeverVisuals</strong><span>Разрешены только косметические функции.</span></div>
+<div class="mod-item"><strong>MagicVisuals</strong><span>Разрешены только косметические функции.</span></div>
+<div class="mod-item"><strong>StrangeVisuals</strong><span>Разрешены только косметические функции. AutoEat остаётся запрещённым.</span></div>
+<div class="mod-item"><strong>NameTags</strong><span>Разрешено отображение имён. Функции просмотра скрытых игроков и ESP запрещены.</span></div>
+<p>Разрешены косметические настройки. Отключи мини-карту, автоматизацию действий и другие запрещённые функции.</p>
+<p class="mod-note">Не нашли свой мод, клиент или программу в списке? Перед использованием уточните у <a href="https://t.me/RiotMine_Help" target="_blank" rel="noopener noreferrer">поддержки RiotMine</a>, разрешены ли они.</p>
+</article>
+<article class="mod-column mod-denied" aria-labelledby="mods-denied">
+<h3 id="mods-denied"><span class="mod-icon" aria-hidden="true">✕</span> Запрещённые</h3>
+<h4 class="mod-subhead">Программы и инструменты</h4>
+<div class="mod-item">
+<strong>Чит-клиенты</strong>
+<span>Impact, Wurst, Aristois, Sigma, Jello, Expensive, TopkaClient</span>
+</div>
+<div class="mod-item">
+<strong>Отладчики и чит-инструменты</strong>
+<span>Cheat Engine, ArtMoney, отладчики памяти</span>
+</div>
+<div class="mod-item">
+<strong>Загрузчики и изменённые сборки</strong>
+<span>Exloader, сторонние лаунчеры FLauncher и NewLauncher, взломанные и самодельные модифицированные сборки</span>
+</div>
+<div class="mod-item">
+<strong>Макросы и скрипты</strong>
+<span>AutoHotkey, BAT-скрипты, в том числе для фейк-лагов, CommandMacros</span>
+</div>
+<div class="mod-item">
+<strong>Боты и внешняя автоматизация</strong>
+<span>MCC, спам-боты, скрипты автопокупки и автопродажи, TopkaAutoBuy и аналоги</span>
+</div>
+<div class="mod-item">
+<strong>Pulse Visual</strong>
+<span>Запрещено использовать клиент целиком, даже если включены только визуальные функции.</span>
+</div>
+<div class="mod-item"><strong>TrajectoryGuard</strong><span>Запрещено использовать и хранить на всех режимах.</span></div>
+<div class="mod-item"><strong>MouseTweaks, NoHitDelay, NoUseDelay, TapeMouse</strong><span>Использование на всех режимах запрещено. Хранение допускается, запускать во время игры нельзя.</span></div>
+<div class="mod-item"><strong>Макросы драйвера мыши</strong><span>Автоматические игровые действия через драйвер мыши запрещены.</span></div>
+<div class="mod-item"><strong>AdaptiveVisuals, PhantomVisuals, PlintusVisuals, RainVisuals, SiriusVisuals</strong><span>Запрещены функции автозамены предметов, ESP и предсказания траектории.</span></div>
+<div class="mod-item"><strong>ReallyVisuals, K3dVisuals, CloudVisuals, ViolenceVisuals, LittleVisuals, SimpleVisuals</strong><span>Запрещены AutoSell, AutoSwap, PlayerESP, предсказание траектории и ShiftTAP.</span></div>
+<h4 class="mod-subhead">Моды и функции</h4>
+<div class="mod-item">
+<strong>Видимость сквозь блоки</strong>
+<span>X-Ray всех версий, включая ресурспаки, BaseFinder, ChestESP, Tracers, RemoveBlindness</span>
+</div>
+<div class="mod-item">
+<strong>Полёт и перемещение</strong>
+<span>Flight, Speed, Jesus, Timer, NoSlowdown, Wall-Jump, HighJump</span>
+</div>
+<div class="mod-item">
+<strong>Бой и PvP-автоматизация</strong>
+<span>KillAura, TriggerBot, AimBot, AutoAttack, AutoTotem, ClickPearl, BetterClicker, Better PvP, Criticals, FastBow</span>
+</div>
+<div class="mod-item">
+<strong>Автоматизация действий</strong>
+<span>Baritone, AutoFish, AutoEat, ReplantingCrops, AutoMining</span>
+</div>
+<div class="mod-item">
+<strong>Инвентарь и предметы</strong>
+<span>ElytraSwap, Inventory Totem, InvMove, ItemSwap, Chest Stealer, Inventory Profiles Next с автозаменой в бою, FastBlockPlacement</span>
+</div>
+<div class="mod-item">
+<strong>Разведка</strong>
+<span>FreeCam, SeedCracker, Librarian Trade Finder, WorldDownloader</span>
+</div>
+<div class="mod-item">
+<strong>Мини-карты</strong>
+<span>Запрещены любые мини-карты, включая отдельные моды и встроенные карты клиентов. Они показывают местность вокруг игрока и дают преимущество в разведке. Запрет действует и при отключённом радаре игроков.</span>
+</div>
+<h4 class="mod-subhead">Функции отдельных визуальных клиентов</h4>
+<div class="mod-item">
+<strong>Sakura Visual</strong>
+<span>FastExp</span>
+</div>
+<div class="mod-item">
+<strong>Phantom Visual</strong>
+<span>ShiftTab</span>
+</div>
+<div class="mod-item">
+<strong>Plintus Visual</strong>
+<span>ItemSwap, AutoEat, AutoShift, FastExp</span>
+</div>
+<div class="mod-item">
+<strong>Vurst Visual</strong>
+<span>FastExp, AutoEat</span>
+</div>
+<div class="mod-item">
+<strong>Destra Visual</strong>
+<span>FastExp, AutoEat</span>
+</div>
+<div class="mod-item">
+<strong>Rain Visual</strong>
+<span>ShiftTab</span>
+</div>
+<div class="mod-item">
+<strong>Mytheria</strong>
+<span>FastExp, AutoEat</span>
+</div>
+<div class="mod-item">
+<strong>Luminar Visual</strong>
+<span>AutoSwap</span>
+</div>
+<div class="mod-item">
+<strong>Lexora Visual</strong>
+<span>ShiftTab, AutoSwap</span>
+</div>
+<div class="mod-item">
+<strong>RunTime Visual</strong>
+<span>ShiftTab</span>
+</div>
+<div class="mod-item">
+<strong>Aura Visuals</strong>
+<span>AutoEat, ShiftTab, FastExp</span>
+</div>
+<div class="mod-item">
+<strong>Strange Visual</strong>
+<span>AutoEat</span>
+</div>
+<div class="mod-item">
+<strong>Enough Visuals</strong>
+<span>ItemSwap и ElytraSwap</span>
+</div>
+<div class="mod-item">
+<strong>Umbra Visuals</strong>
+<span>AutoEat, FastExp, ShiftTab, AutoPotion</span>
+</div>
+<div class="mod-item">
+<strong>Shiny Visual</strong>
+<span>FastExp, ShiftTab, AutoSwap</span>
+</div>
+<div class="mod-item">
+<strong>Ket4up Visuals</strong>
+<span>Любые функции из запрещённого списка</span>
+</div>
+<div class="mod-item">
+<strong>Fantasy Visuals</strong>
+<span>Любые функции из запрещённого списка</span>
+</div>
+</article>
+</div></div>
+</section></article></div><footer><a href="#top">Наверх ↑</a></footer></main>
+<script>
+const progress = document.querySelector('#progress');
+function updateProgress() {
+  const range = document.documentElement.scrollHeight - innerHeight;
+  progress.style.width = (range > 0 ? Math.min(100, Math.max(0, scrollY / range * 100)) : 0) + '%';
+}
+window.addEventListener('scroll', updateProgress, {passive: true});
+window.addEventListener('resize', updateProgress);
+updateProgress();
+const navLinks = [...document.querySelectorAll('.toc a[href^="#"]')];
+const ruleSections = navLinks.map(link => document.getElementById(link.hash.slice(1))).filter(Boolean);
+function updateActiveSection() {
+  const marker = 110;
+  let current = ruleSections[0];
+  for (const section of ruleSections) {
+    if (section.getBoundingClientRect().top <= marker) current = section;
+    else break;
+  }
+  if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) current = ruleSections.at(-1);
+  for (const link of navLinks) {
+    if (link.hash === '#' + current.id) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+}
+window.addEventListener('scroll', updateActiveSection, {passive: true});
+window.addEventListener('resize', updateActiveSection);
+window.addEventListener('hashchange', updateActiveSection);
+navLinks.forEach(link => link.addEventListener('click', () => requestAnimationFrame(updateActiveSection)));
+updateActiveSection();
+</script><script>
+(function(){
+  const button=document.getElementById('theme-toggle');
+  if(!button)return;
+  function update(){
+    const light=document.documentElement.dataset.theme==='light';
+    button.textContent=light?'☀ Светлая':'☾ Тёмная';
+    button.setAttribute('aria-label',light?'Включить тёмную тему':'Включить светлую тему');
+    button.setAttribute('aria-pressed',String(light));
+  }
+  button.addEventListener('click',function(){
+    const next=document.documentElement.dataset.theme==='light'?'dark':'light';
+    document.documentElement.dataset.theme=next;
+    try{localStorage.setItem('riotmine.theme',next)}catch(e){}
+    update();
+  });
+  new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  update();
+})();
+</script>
+<script>
+const search = document.querySelector('#find-rule');
+const normalize = text => text.toLowerCase().replaceAll('ё','е').trim();
+function filterRules(){
+  const query = normalize(search.value);
+  let count = 0;
+  for(const section of ruleSections){
+    const showAll = !query || normalize(section.querySelector('h2').textContent).includes(query);
+    let visible = showAll;
+    if(section.id !== 'minigames'){
+      const rows = [...section.querySelectorAll(':scope > p:not(.mod-swipe), .mod-item')];
+      const groups = [];
+      for(const row of rows){
+        if(row.matches('.detail') && groups.at(-1)?.[0].matches('.rule')) groups.at(-1).push(row);
+        else groups.push([row]);
+      }
+      for(const group of groups){
+        const hit = showAll || group.some(row=>normalize(row.textContent).includes(query));
+        for(const row of group) row.hidden = !hit;
+        visible ||= hit;
+      }
+      for(const heading of section.querySelectorAll('.mod-subhead')){
+        let next = heading.nextElementSibling;
+        while(next?.matches('.mod-item[hidden]')) next = next.nextElementSibling;
+        heading.hidden = !next?.matches('.mod-item');
+      }
+      for(const column of section.querySelectorAll('.mod-column')){
+        column.hidden = !showAll && !column.querySelector('.mod-item:not([hidden])');
+      }
+    }
+    section.hidden = !visible;
+    if(visible) count++;
+  }
+  document.querySelector('.toc').hidden = !!query;
+  document.querySelector('.layout').style.display = query ? 'block' : '';
+  document.querySelector('#matches').textContent = query ? (count ? 'Найдено разделов: '+count : 'Совпадений нет. Попробуй другое слово или номер пункта.') : '';
+  updateProgress();
+  updateActiveSection();
+}
+search.addEventListener('input',filterRules);
+document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click',()=>{
+  if(search.value){search.value='';filterRules();}
+}));
+</script></body></html>
