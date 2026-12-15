@@ -2,7 +2,7 @@
   const sprite = document.getElementById("obsik");
   const toggle = document.getElementById("obsik-toggle");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const key = "riotmine.obsik";
+  const key = "azampiq.obsik";
   const clips = {
     idle: {row: 0, count: 6, interval: 180},
     right: {row: 1, count: 8, interval: 85},

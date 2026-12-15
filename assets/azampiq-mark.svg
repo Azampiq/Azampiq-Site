@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Azampiq</title>
+  <defs>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0a8ff"/>
+      <stop offset="1" stop-color="#7c4dff"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="58" height="58" rx="14" fill="#191228" stroke="#57388c" stroke-width="2"/>
+  <path d="M17 51V27h6V15h6V9h12v6h6v12h6v24H41V39H23v12Zm12-24h12V21h-6v-6h-3v6h-3Z" fill="url(#glow)"/>
+  <path d="M27 33h14v4H27z" fill="#f3dcff"/>
+</svg>

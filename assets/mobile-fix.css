@@ -39,9 +39,9 @@
   .home-page .hero-strip { order: 4; }
   .home-page .hero h1 { font-size: clamp(2.4rem, 11vw, 4rem); }
   .home-page .hero-brand { margin-bottom: 8px; }
-  .home-page .server-address { gap: 6px; }
-  .home-page .server-address code { flex-basis: 100%; }
-  .home-page .server-address button { padding: 7px 10px; }
+  .home-page .server-notice { gap: 6px; }
+  .home-page .server-notice code { flex-basis: 100%; }
+  .home-page .server-notice button { padding: 7px 10px; }
   .home-page .hero-links .hero-social { justify-content: flex-start; }
   .home-page .online-card { padding: 8px 11px; }
 
@@ -63,9 +63,9 @@
   }
 
   html[data-theme="light"] body.home-page {
-    background-image: linear-gradient(180deg, #e6f4ffb5, #f8fbffeb), url("/assets/riotmine-home-winter-light-mobile-v2.webp?v=20261204-2") !important;
+    background-image: linear-gradient(180deg, #e6f4ffb5, #f8fbffeb), url("/assets/azampiq-home-winter-light-mobile-v2.webp?v=20261204-2") !important;
   }
   html[data-theme="dark"] body.home-page {
-    background-image: linear-gradient(180deg, #0b1325c4, #10121aeb), url("/assets/riotmine-home-winter-mobile-v2.webp?v=20261204-2") !important;
+    background-image: linear-gradient(180deg, #0b1325c4, #10121aeb), url("/assets/azampiq-home-winter-mobile-v2.webp?v=20261204-2") !important;
   }
 }

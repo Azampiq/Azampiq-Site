@@ -20,36 +20,12 @@ function updateOpeningCountdown(){
 updateOpeningCountdown();
 }
 const onlineCount=document.querySelector("#online-count");
-const serverAddress=document.querySelector("#server-ip").textContent;
+if (onlineCount) onlineCount.textContent="Отключён в этой копии";
 const joinToggle=document.querySelector("#how-to-join-toggle");
 const joinSteps=document.querySelector("#join-steps");
-joinToggle.addEventListener("click",()=>{joinSteps.hidden=!joinSteps.hidden;joinToggle.setAttribute("aria-expanded",String(!joinSteps.hidden));});
-async function refreshOnline(){
-  try{
-    const response=await fetch("https://api.mcstatus.io/v2/status/java/"+serverAddress,{
-      signal:AbortSignal.timeout(8000)
-    });
-    if(!response.ok) throw new Error("Status unavailable");
-    const status=await response.json();
-    const count=status.players?.online;
-    onlineCount.textContent=status.online===false?"Офлайн":
-      Number.isSafeInteger(count)&&count>=0?count.toLocaleString("ru-RU"):"Недоступен";
-  }catch{
-    onlineCount.textContent="Недоступен";
-  }
+if (joinToggle && joinSteps) {
+  joinToggle.addEventListener("click",()=>{
+    joinSteps.hidden=!joinSteps.hidden;
+    joinToggle.setAttribute("aria-expanded",String(!joinSteps.hidden));
+  });
 }
-refreshOnline();
-setInterval(refreshOnline,60000);
-let copyStatusTimer;
-document.querySelector("#copy-ip").addEventListener("click",async()=>{
-  const status=document.querySelector("#copy-status");
-  try {
-    await navigator.clipboard.writeText(document.querySelector("#server-ip").textContent);
-    clearTimeout(copyStatusTimer);
-    status.textContent="IP скопирован";
-    copyStatusTimer=setTimeout(()=>{status.textContent="";},3000);
-  } catch {
-    clearTimeout(copyStatusTimer);
-    status.textContent="Выдели и скопируй адрес вручную.";
-  }
-});

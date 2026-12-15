@@ -19,7 +19,7 @@ for(const link of document.querySelectorAll("[data-document]")){
 })();
 (() => {
   if (matchMedia('(max-width: 650px)').matches) return;
-  const snow = document.querySelector('.riot-snow');
+  const snow = document.querySelector('.azampiq-snow');
   const flakes = document.createDocumentFragment();
   for (let i = 0; i < 96; i++) {
     const flake = document.createElement('span');
@@ -48,7 +48,7 @@ for(const link of document.querySelectorAll("[data-document]")){
   button.addEventListener('click',function(){
     const next=document.documentElement.dataset.theme==='light'?'dark':'light';
     document.documentElement.dataset.theme=next;
-    try{localStorage.setItem('riotmine.theme',next)}catch(e){}
+    try{localStorage.setItem('azampiq.theme',next)}catch(e){}
     update();
   });
   new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});

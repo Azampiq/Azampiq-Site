@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>RiotMine — Minecraft-сервер</title>
-<meta name="description" content="Режимы, подключение и новости Minecraft-сервера RiotMine.">
-<link rel="icon" type="image/png" sizes="64x64" href="/riotmine-icon.png">
-<link rel="apple-touch-icon" href="/riotmine-preview.png">
+<title>Azampiq — Minecraft-сервер</title>
+<meta name="description" content="Режимы, подключение и новости Minecraft-сервера Azampiq.">
+<link rel="icon" type="image/svg+xml" href="/assets/azampiq-mark.svg">
+
 <link rel="stylesheet" href="/assets/home-gallery.css?v=20261204-2">
-<meta property="og:title" content="RiotMine — Minecraft-сервер">
-<meta property="og:description" content="Режимы, подключение и новости Minecraft-сервера RiotMine.">
-<meta property="og:url" content="https://riotmine.ru/">
-<meta property="og:image" content="https://riotmine.ru/riotmine-preview.png">
+<meta property="og:title" content="Azampiq — Minecraft-сервер">
+<meta property="og:description" content="Режимы, подключение и новости Minecraft-сервера Azampiq.">
+<meta property="og:url" content="https://github.com/Azampiq/Azampiq-Site">
+
 <script>
 (function(){
-  const key='riotmine.theme';
+  const key='azampiq.theme';
   let saved=null;
   try{saved=localStorage.getItem(key)}catch(e){}
   const media=window.matchMedia('(prefers-color-scheme: light)');
@@ -85,9 +85,9 @@ button:disabled{opacity:.65;cursor:default}
 .hero-brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin:0 0 16px}
 .hero h1{margin:0;color:#f3f8ff;font-family:"Courier New",monospace;font-weight:400;letter-spacing:.015em;-webkit-text-stroke:.55px #adcaff80}
 .hero-versions{color:#e3d8ff;font-family:ui-monospace,Consolas,monospace;font-weight:500;font-size:clamp(.85rem,1.6vw,1.15rem);white-space:nowrap;text-shadow:0 1px 4px #100c22}
-.server-address{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.server-address code{font-size:clamp(.86rem,2.5vw,1.05rem);color:#d1efff}
-.server-address button{padding:8px 12px}
+.server-notice{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.server-notice code{font-size:clamp(.86rem,2.5vw,1.05rem);color:#d1efff}
+.server-notice button{padding:8px 12px}
 #copy-status{display:block;min-height:1.3em;margin-top:4px;color:#a9e8ff;font-size:.9rem}
 .hero-links{display:grid;justify-items:end;gap:12px;margin-bottom:12px}
 .hero-social{display:flex;gap:6px;margin:0}
@@ -173,13 +173,13 @@ body[data-shop-mode="grief"][data-shop-category="cases"]{background-image:radial
 .old-price{color:#d0d7e9;font-size:.88rem;font-weight:500}
 .discount{color:#ffceb2;font-size:.83rem;font-weight:700;white-space:nowrap}
 
-.riot-snow{position:fixed;inset:0;z-index:4;overflow:hidden;pointer-events:none}
-.riot-snow span{position:absolute;top:-24px;left:var(--x);width:var(--size);height:var(--size);color:#fff;font:var(--size)/1 "Segoe UI Symbol",sans-serif;text-shadow:0 0 5px #bde8ffb3;opacity:var(--opacity);animation:riot-snowfall var(--duration) var(--delay) linear infinite}
-@keyframes riot-snowfall{0%{transform:translate3d(0,-4vh,0) rotate(0deg)}100%{transform:translate3d(var(--drift),104dvh,0) rotate(180deg)}}
-@media(max-width:640px){.riot-snow span:nth-child(n+57){display:none}}
-@media(prefers-reduced-motion:reduce){.riot-snow span{animation-play-state:paused}}
+.azampiq-snow{position:fixed;inset:0;z-index:4;overflow:hidden;pointer-events:none}
+.azampiq-snow span{position:absolute;top:-24px;left:var(--x);width:var(--size);height:var(--size);color:#fff;font:var(--size)/1 "Segoe UI Symbol",sans-serif;text-shadow:0 0 5px #bde8ffb3;opacity:var(--opacity);animation:azampiq-snowfall var(--duration) var(--delay) linear infinite}
+@keyframes azampiq-snowfall{0%{transform:translate3d(0,-4vh,0) rotate(0deg)}100%{transform:translate3d(var(--drift),104dvh,0) rotate(180deg)}}
+@media(max-width:640px){.azampiq-snow span:nth-child(n+57){display:none}}
+@media(prefers-reduced-motion:reduce){.azampiq-snow span{animation-play-state:paused}}
 
-/* RiotMine holiday theme */
+/* Azampiq holiday theme */
 :root{--holiday-ice:#b7f0ff;--holiday-gold:#ffe3a0;--holiday-pine:#143d36}
 .hero{position:relative;padding-top:58px;border-bottom-color:#b7f0ff42}
 .hero-brand h1{color:#f5fcff;text-shadow:0 3px #296879,0 0 30px #a3eaff45}
@@ -279,7 +279,7 @@ body{display:flow-root}
   .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .card{padding:14px;min-height:112px}
   .name{font-size:1rem}
-  .riot-snow span:nth-child(n+57){display:none}
+  .azampiq-snow span:nth-child(n+57){display:none}
 }
 @media(max-width:380px){.cards{grid-template-columns:1fr}}
 .promo-box{margin:18px 0;padding:14px;border:1px solid #69e7ff66;border-radius:14px;background:linear-gradient(115deg,#1d3d5080,#30244f80)}
@@ -288,17 +288,17 @@ body{display:flow-root}
 .promo-row button:hover,.promo-row button:focus-visible{background:#205571;border-color:#9beeff}.promo-message{min-height:1.5em;margin:8px 0 0;color:#c9dcf3;font-size:.9rem}.promo-message[data-state="active"]{color:#9ff2ce}.promo-message[data-state="error"]{color:#ffd0d0}
 @media(max-width:380px){.promo-row{flex-wrap:wrap}.promo-row button{width:100%}}
 
-/* RiotMine device aware themes */
+/* Azampiq device aware themes */
 #theme-toggle{min-width:118px;height:38px;padding:5px 10px;font-size:.83rem;letter-spacing:0;white-space:nowrap}
 #snow-toggle{min-width:124px;height:38px;padding:5px 10px;font-size:.83rem;letter-spacing:0;white-space:nowrap;border-radius:12px}
-html.snow-paused .riot-snow span{animation-play-state:paused}
+html.snow-paused .azampiq-snow span{animation-play-state:paused}
 .hero-social{align-items:center;flex-wrap:wrap;justify-content:flex-end}
 html[data-theme="light"]{color-scheme:light;background:#eaf2fa;color:#162e48;--accent:#08799c}
 html[data-theme="light"] body{color:#162e48}
 html[data-theme="light"] p,html[data-theme="light"] footer{color:#38546f}
 html[data-theme="light"] .hero{background:linear-gradient(135deg,#e9faffec,#d4edfae9 55%,#f6eaf9eb);border-color:#5a9aba70;box-shadow:0 16px 40px #36577537}
 html[data-theme="light"] .hero h1{background:linear-gradient(110deg,#075b85,#38749f 50%,#8059a3);background-clip:text;-webkit-background-clip:text;color:transparent;text-shadow:none;-webkit-text-stroke:0}
-html[data-theme="light"] .hero-versions,html[data-theme="light"] .server-address code{color:#1b5275;text-shadow:none}
+html[data-theme="light"] .hero-versions,html[data-theme="light"] .server-notice code{color:#1b5275;text-shadow:none}
 html[data-theme="light"] .hero-social a,html[data-theme="light"] .online-card,html[data-theme="light"] button,html[data-theme="light"] .card{background:#ffffffd9;border-color:#7dabc3aa;color:#183954;box-shadow:0 5px 16px #29445c21}
 html[data-theme="light"] button[aria-pressed=true],html[data-theme="light"] #catalog>nav button[aria-pressed=true]{background:#d5f2ff;color:#075272;border-color:#2e97b5}
 html[data-theme="light"] .hero-links strong,html[data-theme="light"] .hero-links span,html[data-theme="light"] #catalog>h2:first-child{color:#173a54}
@@ -336,7 +336,7 @@ html[data-theme="light"] body[data-shop-mode="grief"]{background:linear-gradient
   html[data-theme="light"] #checkout,html[data-theme="light"] #legal-dialog{background:#f5fbfff5}
 }
 
-/* Refined RiotMine storefront */
+/* Refined Azampiq storefront */
 @font-face{font-family:Manrope;src:url('/rules/manrope-cyrillic.woff2') format('woff2');font-style:normal;font-weight:400 800;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:Manrope;src:url('/rules/manrope-latin.woff2') format('woff2');font-style:normal;font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 html{--ui-text:#eefaff;--ui-muted:#bad0e0;--ui-panel:#10233ab8;--ui-card:#142a40ec;--ui-edge:#86d9ee5c;--ui-shadow:#03101e9c;--ui-strong:#69e7ff;font-family:Manrope,Segoe UI,Arial,sans-serif}
@@ -431,11 +431,11 @@ html[data-theme="light"] .recent-purchases-empty{background:var(--ui-card);color
 }
 body.home-page {
   background: linear-gradient(180deg, #0b1325c4, #10121aeb),
-    url("/assets/riotmine-home-winter.webp") center top / cover fixed, #10121a !important;
+    url("/assets/azampiq-home-winter.webp") center top / cover fixed, #10121a !important;
 }
 html[data-theme="light"] body.home-page {
   background: linear-gradient(180deg, #e6f4ffb5, #f8fbffeb),
-    url("/assets/riotmine-home-winter-light.webp") center top / cover fixed, #edf5fb !important;
+    url("/assets/azampiq-home-winter-light.webp") center top / cover fixed, #edf5fb !important;
 }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
 .hero-actions a {
@@ -507,7 +507,7 @@ body[data-obsik-skin="ice"] #obsik-mobile { filter: hue-rotate(-95deg) saturate(
     -webkit-backdrop-filter: none !important;
   }
   body.home-page { background-attachment: scroll !important; background-position: 55% top !important; }
-  .riot-snow, .holiday-garland, .winter-trees { display: none !important; }
+  .azampiq-snow, .holiday-garland, .winter-trees { display: none !important; }
   #snow-toggle { display: none !important; }
   .hero, .site-nav, .server-mode, .news-card { backdrop-filter: none !important; }
   .hero::after { display: none !important; }
@@ -542,7 +542,7 @@ body[data-obsik-skin="ice"] #obsik-mobile { filter: hue-rotate(-95deg) saturate(
 <link rel="stylesheet" href="/assets/cozy.css?v=20261215-2"></head>
 <body class="home-page" data-shop-mode="survival">
 <nav class="site-nav" aria-label="Основная навигация">
-  <a class="wordmark" href="/"><img src="/riotmine-icon.png" alt="">RIOT<span>MINE</span></a><div class="site-nav-links">
+  <a class="wordmark" href="/"><img src="/assets/azampiq-mark.svg" alt="">AZAM<span>PIQ</span></a><div class="site-nav-links">
     <a href="/" aria-current="page">О сервере</a>
     <a href="/shop">Магазин</a>
     <a href="/news">Новости</a><a href="/rules/">Правила</a>
@@ -559,30 +559,18 @@ body[data-obsik-skin="ice"] #obsik-mobile { filter: hue-rotate(-95deg) saturate(
 
   <picture class="home-hero-photo">
     <source media="(max-width: 700px)" srcset="/assets/screenshots/survival-640.webp?v=20261204-2 640w, /assets/screenshots/survival-960.webp?v=20261204-2 960w" sizes="(max-width: 700px) 100vw">
-    <img src="/assets/screenshots/survival-hero-1600.webp?v=20261204-2" srcset="/assets/screenshots/survival-960.webp?v=20261204-2 960w, /assets/screenshots/survival-hero-1600.webp?v=20261204-2 1600w" sizes="(max-width: 700px) 100vw, 1050px" width="1920" height="1029" alt="Постройки Выживания и вывеска RIOTMINE под фиолетовым небом" fetchpriority="high">
+    <img src="/assets/screenshots/survival-hero-1600.webp?v=20261204-2" srcset="/assets/screenshots/survival-960.webp?v=20261204-2 960w, /assets/screenshots/survival-hero-1600.webp?v=20261204-2 1600w" sizes="(max-width: 700px) 100vw, 1050px" width="1920" height="1029" alt="Постройки Выживания и вывеска AZAMPIQ под фиолетовым небом" fetchpriority="high">
   </picture>
   <div class="hero-grid">
     <div class="home-hero-copy">
-      <div class="hero-brand"><h1>RiotMine</h1><span class="hero-versions">1.12.x–26.3</span></div>
-      <div class="server-address">
-        <button type="button" class="ip-address" id="copy-ip" title="Копировать основной IP"><small>Основной</small><span id="server-ip">pro.riotmine.ru:443</span></button>
-        <button type="button" class="ip-address" title="Копировать дополнительный IP"><small>Дополнительный</small><span>play.riotmine.ru:443</span></button>
-        <button type="button" id="how-to-join-toggle" aria-expanded="false" aria-controls="join-steps">Как зайти</button>
-      </div>
+      <div class="hero-brand"><h1>Azampiq</h1><span class="hero-versions">1.12.x–26.3</span></div>
+      <div class="server-notice"><p class="connection-note">Подключение к игровому серверу в этом снимке отключено.</p><button type="button" id="how-to-join-toggle" aria-expanded="false" aria-controls="join-steps">Как зайти</button></div>
       <span id="copy-status" role="status"></span>
-      <div id="join-steps" class="join-steps" hidden>
-        <div><strong>Как подключиться:</strong> Minecraft Java → Сетевая игра → Добавить сервер → <code>pro.riotmine.ru:443</code>. Сохрани сервер и нажми «Подключиться». После входа выбери режим в лобби.</div>
-        <img src="/assets/screenshots/lobby-640.webp?v=20261204-2" srcset="/assets/screenshots/lobby-640.webp?v=20261204-2 640w, /assets/screenshots/lobby-960.webp?v=20261204-2 960w" sizes="(max-width: 700px) 100vw, 380px" width="1920" height="1029" alt="Ночное лобби RiotMine с фонарями и порталами" loading="lazy" decoding="async">
-      </div>
+      <div id="join-steps" class="join-steps" hidden><div><strong>Демо-режим:</strong> Подключение к игровому серверу в этой версии не настроено.</div></div>
     </div>
     <div class="hero-links">
-      <nav class="hero-social" aria-label="Соцсети и правила">
-        <a href="https://vk.ru/riotmine_smp" target="_blank" rel="noopener noreferrer" aria-label="VK" title="VK"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 6h3c.3 5 2.2 7 3.5 7.4V6H12v4.3c1.4-.2 3-2 3.5-4.3H18c-.4 2.3-2 4.1-3.2 4.9 1.2.6 3 2.2 3.7 5.1h-2.7c-.6-2-2-3.3-3.8-3.6V16h-.4C6.4 16 3.5 12.5 3 6Z"/></svg></a>
-        <a href="https://t.me/riotmine_smp" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.7 6.5-1.6 7.6c-.1.5-.4.6-.8.3l-2.5-1.8-1.2 1.2c-.1.1-.2.2-.5.2l.2-2.5 4.6-4.2c.2-.2 0-.3-.3-.1l-5.7 3.6-2.5-.8c-.5-.2-.5-.5.1-.7l9.5-3.7c.4-.2.8.1.7.9Z"/></svg></a>
-        <a href="https://discord.gg/H9tTWNuvPe" target="_blank" rel="noopener noreferrer" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.8 5.2A17 17 0 0 0 15.7 4l-.5 1.1a15 15 0 0 0-6.4 0L8.3 4a17 17 0 0 0-4.1 1.2C1.6 9 .9 12.7 1.3 16.3a17 17 0 0 0 5.1 2.6l1.1-1.8-1.7-.8.4-.3a14.5 14.5 0 0 0 11.6 0l.4.3-1.7.8 1.1 1.8a17 17 0 0 0 5.1-2.6c.4-4.2-.7-7.9-2.9-11.1ZM8.5 14.2c-1 0-1.7-.9-1.7-1.9s.7-1.9 1.7-1.9 1.8.9 1.8 1.9-.8 1.9-1.8 1.9Zm7 0c-1 0-1.8-.9-1.8-1.9s.8-1.9 1.8-1.9 1.7.9 1.7 1.9-.7 1.9-1.7 1.9Z"/></svg></a>
-        <a href="/rules/" aria-label="Правила проекта" title="Правила проекта"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2.8-2-5.8-2-9-1v13c3.2-1 6.2-1 9 1 2.8-2 5.8-2 9-1V5c-3.2-1-6.2-1-9 1Zm0 0v13M6 8h3m-3 3h3m6-3h3m-3 3h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      </nav>
-      <div class="online-card"><span>Общий онлайн</span><strong id="online-count" aria-live="polite">…</strong></div>
+      <nav class="hero-social" aria-label="Репозиторий проекта"><a class="source-link" href="https://github.com/Azampiq/Azampiq-Site" target="_blank" rel="noopener noreferrer">GitHub</a></nav>
+      <div class="online-card"><span>Статус сервера</span><strong id="online-count" aria-live="polite">Недоступен в снимке</strong></div>
     </div>
   </div>
 
@@ -590,7 +578,7 @@ body[data-obsik-skin="ice"] #obsik-mobile { filter: hue-rotate(-95deg) saturate(
 
 <main class="site-content">
   <section aria-labelledby="server-modes">
-    <h2 id="server-modes"><span class="badge-art" style="--tile:#d8c6ff" aria-hidden="true">🎮</span> Режимы RiotMine</h2>
+    <h2 id="server-modes"><span class="badge-art" style="--tile:#d8c6ff" aria-hidden="true">🎮</span> Режимы Azampiq</h2>
     <div class="server-modes">
       <article class="server-mode">
         <img src="/assets/screenshots/survival-640.webp?v=20261204-2" srcset="/assets/screenshots/survival-640.webp?v=20261204-2 640w, /assets/screenshots/survival-960.webp?v=20261204-2 960w" sizes="(max-width: 700px) 100vw, 500px" alt="Постройки Выживания под фиолетовым небом" width="1920" height="1029" loading="lazy" decoding="async">
@@ -628,66 +616,16 @@ body[data-obsik-skin="ice"] #obsik-mobile { filter: hue-rotate(-95deg) saturate(
   </section>
 </main>
 
-<footer class="legal-footer">
-  <p>RiotMine — независимый Minecraft-проект.<br>Проект не связан с Mojang Studios.</p>
-  <address><strong>Azampiq</strong></address>
-  <div class="legal-links" aria-label="Документы">
-    <a href="#offer" data-document="offer">Пользовательское соглашение</a>
-    <a href="#privacy" data-document="privacy">Политика обработки персональных данных</a>
-    <a href="#payments" data-document="payments">Порядок проведения оплаты и безопасность</a>
-  </div>
-</footer>
+<footer class="legal-footer"><p>Azampiq — независимый Minecraft-проект.<br>Проект не связан с Mojang Studios.</p><p><strong>Azampiq</strong></p><div class="legal-links" aria-label="Информация"><a href="#offer" data-document="offer">О проекте</a><a href="#privacy" data-document="privacy">Демонстрационный режим</a><a href="#payments" data-document="payments">Оплата отключена</a></div></footer>
 <div class="festive-bottom" aria-hidden="true"><span class="winter-presents"><i style="--wrap:#9c384c"></i><i style="--wrap:#268671"></i><i style="--wrap:#3e68a0"></i></span></div>
 <dialog id="legal-dialog" aria-labelledby="legal-title">
   <div class="legal-heading"><h2 id="legal-title"></h2><form method="dialog"><button type="submit" aria-label="Закрыть" autofocus>×</button></form></div>
   <article id="legal-body" tabindex="0" aria-labelledby="legal-title"></article>
 </dialog>
-<template id="offer" data-title="Пользовательское соглашение">
-  <p class="legal-note">Проект публичной оферты. Оплата пока недоступна.</p>
-  <h3>1. Реквизиты и заключение договора</h3>
-  <p>Исполнитель проекта — Azampiq. Для обращений используйте официальные контакты RiotMine.</p>
-  <p>Исполнитель предлагает оформить покупку цифровых товаров и услуг для RiotMine. Договор заключается после успешной оплаты заказа. К заказу применяется редакция оферты, действовавшая на момент оплаты.</p>
-  <h3>2. Состав заказа</h3>
-  <p>В магазине доступны игровые привилегии, ключи от кейсов и игровая валюта. Состав, режим, количество и срок действия, если он ограничен, отображаются перед оплатой. Покупка привязывается к нику и режиму из заказа.</p>
-  <h3>3. Цена и оплата</h3>
-  <p>Цены указаны в российских рублях. Итоговая сумма и доступные способы оплаты отображаются при оформлении. Изменение цены применяется к новым заказам. При оплате картой реквизиты вводятся на стороне платёжного сервиса.</p>
-  <h3>4. Выдача покупки</h3>
-  <p>После подтверждения оплаты покупка выдаётся на указанный аккаунт в выбранном режиме в течение 1 минуты. Привилегия считается выданной, когда она доступна на аккаунте. Ключи и валюта считаются выданными после начисления в заказанном количестве.</p>
-  <p>Адрес сервера — <code>pro.riotmine.ru:443</code>. Игровые возможности используются по <a href="/rules/">правилам RiotMine</a>.</p>
-  <h3>5. Поддержка и возврат</h3>
-  <p>Если покупка не поступила, выдана частично или отличается от заказа, обратитесь в поддержку RiotMine. Укажите номер заказа, ник, режим, дату и сумму оплаты. При наличии приложите чек.</p>
-  <p>Рекомендуем сообщить о проблеме в течение 14 дней после покупки. Если покупка не выдана, выдана частично, существенно отличается от описания или оплаченные команды не работают, мы проверим обращение и предложим исправление, предоставление недостающей покупки либо возврат денежных средств.</p>
-  <p>Если покупка соответствует описанию и работает, одно лишь изменение предпочтений покупателя само по себе не свидетельствует о недостатке. Обращения об отказе от услуги и возврате рассматриваются в соответствии с законодательством РФ независимо от рекомендованного срока обращения.</p>
-  <h3>6. Персональные данные и изменения</h3>
-  <p>Данные обрабатываются по политике RiotMine. Актуальная редакция оферты размещается на сайте. Изменения применяются к заказам, оплаченным после их публикации.</p>
-</template>
-<template id="privacy" data-title="Политика обработки персональных данных">
-  <p class="legal-note">Проект политики для запуска магазина.</p>
-  <h3>1. Оператор</h3>
-  <p>Оператор проекта — Azampiq. Вопросы об обработке данных направляйте через официальные контакты RiotMine.</p>
-  <p>Политика описывает обработку персональных данных посетителей сайта RiotMine и пользователей магазина с учётом Федерального закона № 152-ФЗ «О персональных данных».</p>
-  <h3>2. Какие данные обрабатываются и зачем</h3>
-  <p>Для оформления и исполнения заказа используются игровой ник, выбранный режим, сведения о текущей привилегии, состав и статус заказа. Для оплаты, чека и возврата используются почта, номер заказа, сумма и статус платежа.</p>
-  <p>Для ответа на обращения используются адрес отправителя, текст обращения и предоставленные им материалы. Для работы и защиты сайта могут использоваться IP-адрес и технические журналы запросов.</p>
-  <h3>3. Хранение и передача</h3>
-  <p>Данные хранятся, пока они нужны для исполнения заказа, рассмотрения обращений или соблюдения требований закона. После достижения целей и при отсутствии оснований для дальнейшего хранения данные удаляются или обезличиваются.</p>
-  <p>Необходимые сведения могут предоставляться платёжному сервису, сервису формирования чеков, поставщикам услуг хостинга и уполномоченным органам в случаях, предусмотренных законом.</p>
-  <h3>4. Защита и права пользователя</h3>
-  <p>Оператор ограничивает доступ к данным и принимает меры для их защиты. Применяются требования законодательства о локализации и, при трансграничной передаче, о порядке такой передачи.</p>
-  <p>Пользователь вправе запросить сведения об обработке, потребовать уточнения, блокирования или удаления данных в предусмотренных законом случаях и отозвать согласие, если оно служило основанием обработки. Обращения принимаются через поддержку RiotMine.</p>
-</template>
-<template id="payments" data-title="Порядок проведения оплаты и безопасность">
-  <h3>Безопасность платежей</h3>
-  <p>Покупки оплачиваются на защищённой странице платёжного сервиса. Номер карты, срок её действия и код безопасности вводятся на стороне платёжного сервиса. RiotMine получает сведения для обработки заказа, в том числе сумму и статус платежа.</p>
-  <h3>Выдача покупки</h3>
-  <p>Привилегия, ключи или игровая валюта начисляются на указанный при оформлении аккаунт в выбранном режиме RiotMine.</p>
-  <h3>Возврат платежей</h3>
-  <p>Если покупка не поступила, выдана частично или отличается от заказа, обратитесь в поддержку RiotMine. Укажите номер заказа, игровой ник, режим, дату и сумму оплаты. При наличии приложите чек. Пароли, полный номер карты и коды подтверждения отправлять не нужно.</p>
-  <p>Рекомендуем обратиться в течение 14 дней после покупки, если товар не выдан, выдан частично, существенно отличается от описания или оплаченные команды не работают. По результатам проверки RiotMine предложит исправление, выдачу недостающей покупки либо полный или частичный возврат.</p>
-  <p>Если покупка соответствует описанию и работает, одно лишь изменение предпочтений покупателя само по себе не свидетельствует о недостатке. Право на отказ от услуги и возврат определяется законодательством РФ и не ограничивается рекомендованными 14 днями.</p>
-  <p>Возврат оформляется через платёжный сервис по исходной операции. Срок зачисления после оформления зависит от банка и способа оплаты.</p>
-</template>
-<div class="riot-snow" aria-hidden="true"></div>
+<template id="offer" data-title="О проекте"><p>Это статическая демонстрационная версия сайта Azampiq.</p></template>
+<template id="privacy" data-title="Демонстрационный режим"><p>В этой версии доступны только статические страницы и локальные элементы интерфейса.</p></template>
+<template id="payments" data-title="Оплата отключена"><p>Покупки и платёжные операции в этом снимке не подключены.</p></template>
+<div class="azampiq-snow" aria-hidden="true"></div>
 <canvas id="obsik" role="button" tabindex="0" aria-label="Сменить облик Обсика" width="68" height="74" hidden></canvas>
 <script>
 const legalDialog=document.querySelector("#legal-dialog");
@@ -710,10 +648,10 @@ for(const link of document.querySelectorAll("[data-document]")){
   }
 })();
 (() => {
-  const snow = document.querySelector('.riot-snow');
+  const snow = document.querySelector('.azampiq-snow');
   const button = document.getElementById('snow-toggle');
   if (!snow || !button) return;
-  const key = 'riotmine.snow';
+  const key = 'azampiq.snow';
   let stored = null;
   try { stored = localStorage.getItem(key); } catch (e) {}
   let enabled = stored === 'on' || (stored !== 'off' && !matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -763,7 +701,7 @@ for(const link of document.querySelectorAll("[data-document]")){
   button.addEventListener('click',function(){
     const next=document.documentElement.dataset.theme==='light'?'dark':'light';
     document.documentElement.dataset.theme=next;
-    try{localStorage.setItem('riotmine.theme',next)}catch(e){}
+    try{localStorage.setItem('azampiq.theme',next)}catch(e){}
     update();
   });
   new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
@@ -773,7 +711,7 @@ for(const link of document.querySelectorAll("[data-document]")){
 </script>
 <script>
 (() => {
-  const skinKey = "riotmine.obsik.skin";
+  const skinKey = "azampiq.obsik.skin";
   const skins = ["classic", "magma", "ice"];
   let selected = "classic";
   try { selected = localStorage.getItem(skinKey) || selected; } catch {}
@@ -801,13 +739,13 @@ for(const link of document.querySelectorAll("[data-document]")){
   if (matchMedia("(max-width: 650px)").matches) {
     const still = mobileSprite;
     const toggle = document.getElementById("obsik-toggle");
-    try { toggle.checked = localStorage.getItem("riotmine.obsik") !== "off"; } catch {}
+    try { toggle.checked = localStorage.getItem("azampiq.obsik") !== "off"; } catch {}
     toggle.closest("label").hidden = false;
     const update = () => {
       still.hidden = !toggle.checked || document.hidden || Boolean(document.querySelector("dialog[open]"));
     };
     toggle.addEventListener("change", () => {
-      try { localStorage.setItem("riotmine.obsik", toggle.checked ? "on" : "off"); } catch {}
+      try { localStorage.setItem("azampiq.obsik", toggle.checked ? "on" : "off"); } catch {}
       update();
     });
     document.addEventListener("visibilitychange", update);
@@ -824,7 +762,7 @@ for(const link of document.querySelectorAll("[data-document]")){
   context.imageSmoothingEnabled = false;
   const toggle = document.getElementById("obsik-toggle");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const key = "riotmine.obsik";
+  const key = "azampiq.obsik";
   const clips = {
     idle: {row: 0, count: 6, interval: 180},
     right: {row: 1, count: 8, interval: 85},
@@ -938,47 +876,7 @@ for(const link of document.querySelectorAll("[data-document]")){
 })();
 
 </script>
-<script>
-const onlineCount=document.querySelector("#online-count");
-
-const joinToggle=document.querySelector("#how-to-join-toggle");
-const joinSteps=document.querySelector("#join-steps");
-joinToggle.addEventListener("click",()=>{joinSteps.hidden=!joinSteps.hidden;joinToggle.setAttribute("aria-expanded",String(!joinSteps.hidden));});
-async function refreshOnline(){
-  try{
-    const response=await fetch("/assets/online.json",{cache:"no-store",
-      signal:AbortSignal.timeout(8000)
-    });
-    if(!response.ok) throw new Error("Status unavailable");
-    const status=await response.json();
-    if(!status.updated || Math.abs(Date.now()/1000-status.updated)>120) throw new Error("Stale status");
-    const count=status.players?.online;
-    onlineCount.parentElement.toggleAttribute("data-live",status.online===true && Number.isSafeInteger(count));
-    onlineCount.textContent=status.online===false?"Офлайн":
-      Number.isSafeInteger(count)&&count>=0?count.toLocaleString("ru-RU"):"Недоступен";
-  }catch{
-    onlineCount.parentElement.removeAttribute("data-live");
-    onlineCount.textContent="Недоступен";
-  }
-}
-refreshOnline();
-setInterval(refreshOnline,60000);
-let copyStatusTimer;
-document.querySelectorAll(".ip-address").forEach(button=>button.addEventListener("click",async()=>{
-  const address=button.querySelector("span").textContent;
-  const status=document.querySelector("#copy-status");
-  try {
-    await navigator.clipboard.writeText(address);
-    clearTimeout(copyStatusTimer);
-    status.textContent="Скопировано "+address;
-    copyStatusTimer=setTimeout(()=>{status.textContent="";},3000);
-  } catch {
-    clearTimeout(copyStatusTimer);
-    status.textContent="Скопируй адрес вручную: "+address;
-  }
-}));
-
-</script>
+<script src="/assets/server.js"></script>
 <script src="/assets/news.js?v=20261215-1" defer></script>
 </body>
 </html>

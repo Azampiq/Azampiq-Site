@@ -16,11 +16,11 @@
 }
 body.home-page {
   background: linear-gradient(180deg, #0b1325c4, #10121aeb),
-    url("/assets/riotmine-home-winter.webp") center top / cover fixed, #10121a !important;
+    url("/assets/azampiq-home-winter.webp") center top / cover fixed, #10121a !important;
 }
 html[data-theme="light"] body.home-page {
   background: linear-gradient(180deg, #e6f4ffb5, #f8fbffeb),
-    url("/assets/riotmine-home-winter-light.webp") center top / cover fixed, #edf5fb !important;
+    url("/assets/azampiq-home-winter-light.webp") center top / cover fixed, #edf5fb !important;
 }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
 .hero-actions a {
@@ -83,7 +83,7 @@ html[data-theme="light"] .hero-actions a {
 body:has(dialog[open]) #obsik { visibility: hidden; }
 @media(max-width: 650px) {
   body.home-page { background-attachment: scroll !important; background-position: 55% top !important; }
-  .riot-snow, .holiday-garland, .winter-trees { display: none !important; }
+  .azampiq-snow, .holiday-garland, .winter-trees { display: none !important; }
   .hero, .site-nav, .server-mode, .news-card { backdrop-filter: none !important; }
   .hero::after { display: none !important; }
   #obsik { width: 48px; }

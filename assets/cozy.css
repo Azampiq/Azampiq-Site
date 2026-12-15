@@ -1,4 +1,4 @@
-/* RiotMine: warm, quiet surfaces around the Minecraft artwork. */
+/* Azampiq: warm, quiet surfaces around the Minecraft artwork. */
 html[data-theme="dark"] {
   color-scheme: dark;
   --base: #090807;
@@ -111,26 +111,26 @@ html body.home-page .hero .hero-brand h1 {
   -webkit-text-fill-color: currentColor;
   text-shadow: none;
 }
-html body.home-page .hero .server-address button.ip-address {
+html body.home-page .hero .server-notice button.connection-note {
   border-color: var(--edge);
   background: var(--wash);
   transition: background .2s, border-color .2s, transform .2s;
 }
-html body.home-page .hero .server-address button.ip-address:hover {
+html body.home-page .hero .server-notice button.connection-note:hover {
   transform: translateY(-2px);
   border-color: var(--lilac);
   background: var(--chip);
 }
-html body.home-page .hero .server-address #copy-ip,
+html body.home-page .hero .server-notice #connection-note,
 html body.home-page .hero #how-to-join-toggle {
   border-color: #e8b779;
   background: #e8b779;
   color: #28170c;
   font-weight: 850;
 }
-html body.home-page .hero .server-address #copy-ip :is(small,span),
-html body.home-page .hero .server-address #copy-ip::after { color: #28170c; }
-html body.home-page .hero .server-address #copy-ip:hover,
+html body.home-page .hero .server-notice #connection-note :is(small,span),
+html body.home-page .hero .server-notice #connection-note::after { color: #28170c; }
+html body.home-page .hero .server-notice #connection-note:hover,
 html body.home-page .hero #how-to-join-toggle:hover { background: #f5ce99; }
 html body.home-page .online-card { color: var(--dim); }
 html body.home-page .online-card strong { color: var(--ink); }
@@ -302,7 +302,7 @@ body#top .progress { background: linear-gradient(90deg, #bb794a, #f3cb8f); }
 }
 @media (prefers-reduced-motion: reduce) {
   html body .server-mode,
-  html body.home-page .hero .server-address button.ip-address { transition: none; }
+  html body.home-page .hero .server-notice button.connection-note { transition: none; }
   html body .server-mode:hover,
-  html body.home-page .hero .server-address button.ip-address:hover { transform: none; }
+  html body.home-page .hero .server-notice button.connection-note:hover { transform: none; }
 }

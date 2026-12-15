@@ -14,10 +14,10 @@ html body .site-nav .wordmark{display:flex;gap:0;align-items:center;color:var(--
 .wordmark span{color:var(--lilac)}
 .wordmark img{width:32px;border-radius:8px;margin-right:10px}
 .site-nav .obsik-option{color:var(--dim);font-size:13px;accent-color:#8863ec}
-html body .site-nav #theme-toggle,html body .hero-social a,html body .server-address button,html body #catalog nav button,html body .subscribe-button,html body #more-news{font:750 14px/1.4 MineUI,sans-serif;color:var(--ink);background:var(--paper);border:1px solid var(--edge);box-shadow:none;border-radius:12px;padding:10px 14px;height:auto;min-width:0}
+html body .site-nav #theme-toggle,html body .hero-social a,html body .server-notice button,html body #catalog nav button,html body .subscribe-button,html body #more-news{font:750 14px/1.4 MineUI,sans-serif;color:var(--ink);background:var(--paper);border:1px solid var(--edge);box-shadow:none;border-radius:12px;padding:10px 14px;height:auto;min-width:0}
 html body .hero-social a{display:grid;place-items:center;width:40px;height:40px;padding:8px}
 html body .hero-social a:hover,html body button:not(:disabled):hover{border-color:var(--lilac)!important}
-html body .server-address #copy-ip,html body #catalog nav button[aria-pressed=true],html body .subscribe-button{background:#7247d4;color:white;border:1px solid #906ee7;text-decoration:none}
+html body .server-notice #connection-note,html body #catalog nav button[aria-pressed=true],html body .subscribe-button{background:#7247d4;color:white;border:1px solid #906ee7;text-decoration:none}
 html body .hero{border:1px solid var(--edge);background:var(--paper);border-radius:24px;overflow:hidden;box-shadow:none}
 html body.home-page .hero{min-height:0;padding:36px;display:grid;align-content:center;gap:12px}
 html body.home-page .hero-grid{display:flex;flex-direction:column;align-items:flex-start;gap:0;width:min(44%,475px);background:var(--paper);border-radius:20px;padding:26px;box-shadow:0 12px 45px #11093135}
@@ -29,8 +29,8 @@ html body .online-card strong{color:var(--ink);font:800 16px MineUI;margin:0}
 html body .hero h1,html body #catalog>h2:first-child{font:700 clamp(38px,5vw,68px)/1.08 MinePixel,MineUI,sans-serif;color:var(--ink);letter-spacing:-.03em;text-shadow:none;margin:0;background:none;-webkit-text-fill-color:currentColor}
 html body .hero-brand{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}
 html body .hero-versions,html body .mode-status{font:700 13px/1.45 MineUI;color:var(--lilac);background:var(--chip);padding:4px 9px;border-radius:8px;width:fit-content}
-html body .server-address{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;background:none;border:0}
-html body .server-address code{flex-basis:100%;font:700 clamp(15px,1.45vw,19px) MineUI;color:var(--ink);margin-bottom:6px}
+html body .server-notice{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;background:none;border:0}
+html body .server-notice code{flex-basis:100%;font:700 clamp(15px,1.45vw,19px) MineUI;color:var(--ink);margin-bottom:6px}
 html body .join-steps,html body .hero-strip{color:var(--ink);background:var(--wash);border-color:var(--edge);box-shadow:none}
 html body .hero-strip{margin:0;padding:12px 16px;background:var(--paper);max-width:100%}
 html body .hero-strip *{color:var(--dim)}
@@ -77,7 +77,7 @@ html body.home-page .home-hero-photo{position:relative;inset:auto;order:2;width:
 html body.home-page .hero-links{order:3;margin:0}
 html body .hero-social{gap:6px}
 html body .hero-social a{width:34px;height:34px}
-html body .server-address button{font-size:13px;padding:10px}
+html body .server-notice button{font-size:13px;padding:10px}
 html body .server-modes,html body .news-grid{grid-template-columns:minmax(0,1fr)}
 html body .news-hero,html body.shop-page #catalog>h2:first-child{padding:24px 16px;font-size:32px}
 html body .news-hero h1{font-size:32px}
@@ -94,12 +94,12 @@ html body .news-card{min-width:0}
 html body .news-card time{color:var(--lilac);font-size:13px;font-weight:600}
 html body .hero-links #online-count{font:700 15px MineUI;color:var(--ink)}
 html body #copy-status:empty{display:none}
-html body .hero .server-address{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
-html body .hero .server-address button.ip-address{display:grid;text-align:left;background:var(--wash);color:var(--ink);border:1px solid var(--edge);gap:4px;padding:12px;width:100%;min-width:0;position:relative;user-select:text}
-.ip-address small{color:var(--lilac);font-size:12px;font-weight:550}
-.ip-address span{font-size:16px}
-.ip-address:after{content:"⧉";position:absolute;right:10px;top:8px;color:var(--lilac)}
-html body .hero .server-address button.ip-address:hover{background:var(--chip)}
+html body .hero .server-notice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+html body .hero .server-notice button.connection-note{display:grid;text-align:left;background:var(--wash);color:var(--ink);border:1px solid var(--edge);gap:4px;padding:12px;width:100%;min-width:0;position:relative;user-select:text}
+.connection-note small{color:var(--lilac);font-size:12px;font-weight:550}
+.connection-note span{font-size:16px}
+.connection-note:after{content:"⧉";position:absolute;right:10px;top:8px;color:var(--lilac)}
+html body .hero .server-notice button.connection-note:hover{background:var(--chip)}
 html body .hero #how-to-join-toggle{background:#6940c4;border-color:#8056de;color:white;grid-column:1/-1}
 html body #copy-status{color:var(--lilac)}
 html body .hero-strip[hidden]{display:none!important}
@@ -115,8 +115,8 @@ html body.shop-page #catalog .cards{grid-template-columns:repeat(auto-fit,minmax
 html body .shop-art,html body .news-art{position:absolute;right:6%;width:105px;height:auto;top:50%;transform:translateY(-50%) rotate(9deg);filter:drop-shadow(3px 0 white) drop-shadow(-3px 0 white) drop-shadow(0 3px white) drop-shadow(0 -3px white)}
 html body.shop-page #catalog>h2:first-child{position:relative}
 @media(min-width:761px) and (max-width:1040px),(max-width:430px){
-html body .hero .server-address button.ip-address{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding:11px 30px 11px 9px}
-.ip-address span{font-size:14px}.ip-address small{font-size:11px}
+html body .hero .server-notice button.connection-note{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding:11px 30px 11px 9px}
+.connection-note span{font-size:14px}.connection-note small{font-size:11px}
 }
 @media(max-width:760px){html body .shop-art,html body .news-art{display:none}
 html body .hero .hero-brand h1{letter-spacing:-.03em}
@@ -125,8 +125,8 @@ html body .hero .hero-links .online-card span{font-size:12px}
 html body .hero .hero-links .hero-social{margin:0}
 }
 
-html body #copy-ip.ip-address small,html body #copy-ip.ip-address:after{color:white}
-html body #copy-ip.ip-address:hover{background:#5b36ab}
+html body #connection-note.connection-note small,html body #connection-note.connection-note:after{color:white}
+html body #connection-note.connection-note:hover{background:#5b36ab}
 html body #catalog:before,html body #catalog:after{display:none!important}
 html body .news-hero{position:relative}
 html body .news-hero .hero-brand,html body .news-hero h1{position:static}
@@ -136,10 +136,10 @@ html body .online-card[data-live]:before{display:block}
 html body.home-page .hero-grid{width:39%;padding:21px}
 html body.home-page .hero{padding:24px;min-height:440px}
 html body.home-page .home-hero-photo img{object-position:center 30%}
-html body .hero .server-address button.ip-address{padding:10px 8px}
-.ip-address span{font-size:15px}
+html body .hero .server-notice button.connection-note{padding:10px 8px}
+.connection-note span{font-size:15px}
 }
-@media(min-width:431px) and (max-width:510px){.ip-address span{font-size:14px}}
+@media(min-width:431px) and (max-width:510px){.connection-note span{font-size:14px}}
 
 /* version row */
 html body .hero .hero-brand:has(.hero-versions){flex-flow:column nowrap;align-items:flex-start;gap:7px}
